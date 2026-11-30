@@ -1,0 +1,23 @@
+{
+  "name": "SUNO - Civic Voice & Neighbourhood Map",
+  "short_name": "SUNO",
+  "description": "Report neighbourhood issues by voice in Hindi, Hinglish, English and Indian regional languages.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FCFAF6",
+  "theme_color": "#E06324",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/suno-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+services:
+  suno-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: suno-api
+    environment:
+      - SUNO_DB_PATH=/data/suno.db
+    volumes:
+      - suno_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  suno:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: suno-app
+    depends_on:
+      suno-api:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  suno_data:
